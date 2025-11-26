@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Numb_2</title>
+  <style>
+    .main-container {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .tabs {
+      display: flex;
+      flex-direction: column;
+      width: 150px;
+    }
+    .tab {
+      padding: 8px;
+      margin-bottom: 6px;
+      border: 1px solid #333;
+      border-radius: 4px;
+      background-color: #f0f0f0;
+      text-align: center;
+    }
+    .tab:hover {
+      background-color: #ddd;
+    }
+    .tab.active {
+      background-color: #333;
+      color: white;
+    }
+    .tab-content {
+      flex: 1;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 10px;
+      display: none;
+      min-height: 120px;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    .generator {
+      margin-bottom: 20px;
+    }
+    input {
+      width: 60px;
+      margin-left: 5px;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="generator">
+    <h3>Генератор случайных чисел</h3>
+    <label>Нижний предел: <input type="number" id="minVal" value="1"></label>
+    <label>Верхний предел: <input type="number" id="maxVal" value="100"></label>
+    <button id="genBtn">Сгенерировать</button>
+    <div>Результат: <span id="randResult"></span></div>
+  </div>
+
+  <div class="main-container">
+    <div class="tabs" id="tabsContainer">
+      <div class="tab" data-target="tab1">Вкладка 1</div>
+      <div class="tab" data-target="tab2">Вкладка 2</div>
+      <div class="tab" data-target="tab3">Вкладка 3</div>
+    </div>
+
+    <div class="contents">
+      <div id="tab1" class="tab-content">Контент вкладки 1.</div>
+      <div id="tab2" class="tab-content">Контент вкладки 2.</div>
+      <div id="tab3" class="tab-content">Контент вкладки 3.</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('genBtn').addEventListener('click', function() {
+      var min = parseInt(document.getElementById('minVal').value, 10);
+      var max = parseInt(document.getElementById('maxVal').value, 10);
+
+      if (isNaN(min) || isNaN(max)) {
+        alert('Введите оба числа!');
+        return;
+      }
+      if (min > max) {
+        alert('Нижний предел не может быть больше верхнего.');
+        return;
+      }
+      var rand = Math.floor(Math.random() * (max - min + 1)) + min;
+      document.getElementById('randResult').textContent = rand;
+    });
+
+    var tabsContainer = document.getElementById('tabsContainer');
+    var tabs = tabsContainer.querySelectorAll('.tab');
+    var contents = document.querySelectorAll('.tab-content');
+
+    function activateTab(targetId) {
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+      for (var i = 0; i < contents.length; i++) contents[i].classList.remove('active');
+
+      document.querySelector('.tab[data-target="' + targetId + '"]').classList.add('active');
+      document.getElementById(targetId).classList.add('active');
+    }
+
+    tabs.forEach(function(tab) {
+      tab.addEventListener('click', function() {
+        var target = tab.getAttribute('data-target');
+        activateTab(target);
+      });
+    });
+    
+    activateTab('tab1');
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Numb_6</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    form { max-width: 480px; }
+    label { display:block; margin-top:10px; }
+    input[type="text"], input[type="password"], select { width:100%; padding:6px; box-sizing:border-box; }
+    .error { color: red; font-size:0.9em; }
+  </style>
+</head>
+<body>
+  <h2>Регистрация</h2>
+  <form id="regForm" novalidate>
+    <label>Username (латиница и цифры, 6-20 символов)
+      <input type="text" id="username" name="username" required>
+    </label>
+    <div id="usernameErr" class="error"></div>
+
+    <label>Пароль (минимум 8 символов, минимум 1 заглавная, минимум 1 цифра)
+      <input type="password" id="password" name="password" required>
+    </label>
+    <div id="passwordErr" class="error"></div>
+
+    <label>Подтверждение пароля
+      <input type="password" id="confirm" name="confirm" required>
+    </label>
+    <div id="confirmErr" class="error"></div>
+
+    <label>Город
+      <select id="city" name="city" required>
+        <option value="">Выберите город...</option>
+        <option value="Moscow">Moscow</option>
+        <option value="SaintPetersburg">Saint Petersburg</option>
+        <option value="Vladimir">Vladimir</option>
+        <option value="Kazan">Kazan</option>
+      </select>
+    </label>
+    <div id="cityErr" class="error"></div>
+
+    <button type="submit">Зарегистрироваться</button>
+  </form>
+
+  <script>
+    document.getElementById('regForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var username = document.getElementById('username').value;
+      var password = document.getElementById('password').value;
+      var confirm = document.getElementById('confirm').value;
+      var city = document.getElementById('city').value;
+
+      document.getElementById('usernameErr').textContent = '';
+      document.getElementById('passwordErr').textContent = '';
+      document.getElementById('confirmErr').textContent = '';
+      document.getElementById('cityErr').textContent = '';
+
+      var valid = true;
+
+      var usernameRegex = /^[A-Za-z0-9]{6,20}$/;
+      if (!usernameRegex.test(username)) {
+        document.getElementById('usernameErr').textContent = 'Username должен содержать 6-20 латинских символов и/или цифр.';
+        valid = false;
+      }
+
+      var passwordRegex = /^(?=.*[A-Z])(?=.*\d).{8,}$/;
+      if (!passwordRegex.test(password)) {
+        document.getElementById('passwordErr').textContent = 'Пароль минимум 8 символов, должна быть хотя бы одна заглавная буква и хотя бы одна цифра.';
+        valid = false;
+      }
+
+      if (password !== confirm) {
+        document.getElementById('confirmErr').textContent = 'Пароли не совпадают.';
+        valid = false;
+      }
+
+      if (!city) {
+        document.getElementById('cityErr').textContent = 'Выберите город.';
+        valid = false;
+      }
+
+      if (!valid) {
+        return;
+      }
+
+      var params = new URLSearchParams();
+      params.set('username', username);
+      params.set('city', city);
+      params.set('status', 'Registered');
+
+      window.location.href = 'account-created.html?' + params.toString();
+    });
+  </script>
+</body>
+</html>

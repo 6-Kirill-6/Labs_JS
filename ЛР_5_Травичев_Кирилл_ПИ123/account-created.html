@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Account Created</title></head>
+<body>
+  <h2>Аккаунт создан</h2>
+  <div id="info"></div>
+  <script>
+    var params = new URLSearchParams(window.location.search);
+    var user = params.get('username') || '';
+    var city = params.get('city') || '';
+    var status = params.get('status') || '';
+    document.getElementById('info').textContent = 'Пользователь ' + user + ' зарегистрирован. Город: ' + city + '. Статус: ' + status + '.';
+  </script>
+</body>
+</html>

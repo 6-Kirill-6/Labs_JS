@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Numb_3</title>
+</head>
+<body>
+  <script>
+    let customers = [
+    {
+    'id': 001,
+    'f_name': 'Abby',
+    'l_name': 'Thomas',
+    'gender': 'M',
+    'married': true,
+    'age': 32,
+    'expense': 500,
+    'purchased': ['Shampoo', 'Toys', 'Book']
+    },
+    {
+    'id': 002,
+    'f_name': 'Jerry',
+    'l_name': 'Tom',
+    'gender': 'M',
+    'married': true,
+    'age': 64,
+    'expense': 100,
+    'purchased': ['Stick', 'Blade']
+    },
+    {
+    'id': 003,
+    'f_name': 'Dianna',
+    'l_name': 'Cherry',
+    'gender': 'F',
+    'married': true,
+    'age': 22,
+    'expense': 1500,
+    'purchased': ['Lipstik', 'Nail Polish', 'Bag', 'Book']
+    },
+    {
+    'id': 004,
+    'f_name': 'Dev',
+    'l_name': 'Currian',
+    'gender': 'M',
+    'married': true,
+    'age': 82,
+    'expense': 90,
+    'purchased': ['Book']
+    },
+    {
+    'id': 005,
+    'f_name': 'Maria',
+    'l_name': 'Gomes',
+    'gender': 'F',
+    'married': false,
+    'age': 7,
+    'expense': 300,
+    'purchased': ['Toys']
+    }
+    ];
+
+    var minAge = Math.min.apply(null, customers.map(function(c) {
+      return c.age;
+    }));
+
+    var youngest = customers.find(function(c) {
+      return c.age === minAge;
+    });
+
+    alert("Самый младший покупатель: " + youngest.f_name + " " + youngest.l_name + ", возраст: " + youngest.age);
+
+    alert("Задание 3.13: сумма расходов");
+
+    var marriedCustomers = customers.filter(function(c) {
+      return c.married;
+    });
+
+    var expenses = marriedCustomers.map(function(c) {
+      return c.expense;
+    });
+
+    var totalExpense = expenses.reduce(function(sum, exp) {
+      return sum + exp;
+    }, 0);
+
+    alert("Общая сумма расходов женатых клиентов: " + totalExpense);
+  </script>
+</body>
+</html>

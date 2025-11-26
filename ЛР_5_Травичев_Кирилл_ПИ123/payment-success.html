@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Payment Success</title></head>
+<body>
+  <h2>Оплата прошла успешно</h2>
+  <div id="info"></div>
+  <script>
+    var params = new URLSearchParams(window.location.search);
+    var cardHolder = params.get('cardHolder') || '';
+    var last4 = params.get('lastFourDigits') || '';
+    var zip = params.get('shippingIndex') || '';
+    document.getElementById('info').textContent = 'Спасибо, ' + cardHolder + '. Платёж принят. Карта: **** **** **** ' + last4 + '. Индекс доставки: ' + zip + '.';
+  </script>
+</body>
+</html>

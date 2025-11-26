@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Numb_2</title>
+</head>
+<body>
+  <script>
+    alert("Задание 2.6: обработка двумерной матрицы");
+    let n = parseInt(prompt("Введите порядок квадратной матрицы n:"));
+    let matrix = [];
+
+    for (let i = 0; i < n; i++) {
+      matrix[i] = [];
+      for (let j = 0; j < n; j++) {
+        matrix[i][j] = parseFloat(prompt(`Введите элемент [${i}][${j}]:`));
+      }
+    }
+
+    let maxAbs = Math.abs(matrix[0][0]);
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < n; j++) {
+        if (Math.abs(matrix[i][j]) > maxAbs) maxAbs = Math.abs(matrix[i][j]);
+      }
+    }
+
+    for (let i = 0; i < n; i++) {
+      for (let j = 0; j < n; j++) {
+        if (i > j) {
+          matrix[i][j] = matrix[i][j] / maxAbs;
+        }
+      }
+    }
+
+    alert("Новая матрица:\n" + matrix.map(row => row.join(" ")).join("\n"));
+      </script>
+</body>
+</html>

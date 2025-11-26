@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Numb_1</title>
+  <style>
+    .container {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+    }
+    .tabs {
+      display: flex;
+      flex-direction: column;
+      width: 150px;
+    }
+    .tab {
+      padding: 8px;
+      border: 1px solid #333;
+      border-radius: 4px;
+      margin-bottom: 5px;
+      text-align: center;
+      background-color: #f0f0f0;
+    }
+    .tab:hover {
+      background-color: #ddd;
+    }
+    .tab.active {
+      background-color: #333;
+      color: white;
+    }
+    .tab-content {
+      flex: 1;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      padding: 10px;
+      display: none;
+      min-height: 120px;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    progress {
+      width: 300px;
+      height: 20px;
+      margin-top: 10px;
+    }
+    button {
+      margin-top: 5px;
+      margin-right: 5px;
+      padding: 6px 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="tabs">
+      <div class="tab active" onclick="showTab('tab1', this)">Вкладка 1</div>
+      <div class="tab" onclick="showTab('tab2', this)">Вкладка 2</div>
+      <div class="tab" onclick="showTab('tab3', this)">Вкладка 3</div>
+    </div>
+
+    <div class="contents">
+      <div id="tab1" class="tab-content active">
+        <p>Содержимое первой вкладки.</p>
+      </div>
+      <div id="tab2" class="tab-content">
+        <p>Содержимое второй вкладки.</p>
+      </div>
+      <div id="tab3" class="tab-content">
+        <p>Содержимое третьей вкладки.</p>
+      </div>
+    </div>
+  </div>
+
+  <progress id="myProgress" value="0" max="100"></progress><br>
+  <button onclick="increaseProgress()">Увеличить на 5 %</button>
+
+  <script>
+    function showTab(tabId, btn) {
+      var contents = document.getElementsByClassName('tab-content');
+      for (var i = 0; i < contents.length; i++) {
+        contents[i].classList.remove('active');
+      }
+
+      var tabs = document.getElementsByClassName('tab');
+      for (var j = 0; j < tabs.length; j++) {
+        tabs[j].classList.remove('active');
+      }
+
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function increaseProgress() {
+      var p = document.getElementById('myProgress');
+      p.value = Math.min(p.value + 5, 100);
+    }
+  </script>
+</body>
+</html>

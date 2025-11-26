@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Numb_7</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin:20px; }
+    form { max-width: 600px; }
+    label { display:block; margin-top:8px; }
+    input, textarea, select { width:100%; padding:6px; box-sizing:border-box; }
+    .row { display:flex; gap:8px; }
+    .small { width:160px; }
+    #result { margin-top:16px; padding:10px; border:1px solid #ccc; background:#f9f9f9; display:none; }
+  </style>
+</head>
+<body>
+  <h2>Магазин книг — оформление заказа</h2>
+
+  <form id="orderForm">
+    <label>Выберите книгу:
+      <select id="bookSelect" required>
+        <option value="">-- Выберите книгу --</option>
+        <option value="Властелин колец">Властелин колец</option>
+        <option value="Ведьмак">Ведьмакe</option>
+        <option value="JS для чайников">JS для чайников</option>
+      </select>
+    </label>
+
+    <label>Количество (1–99)
+      <input type="number" id="quantity" min="1" max="99" value="1" required>
+    </label>
+
+    <label>Имя покупателя
+      <input type="text" id="customerName" required>
+    </label>
+
+    <label>Дата доставки
+      <input type="date" id="deliveryDate" required>
+    </label>
+
+    <label>Адрес доставки
+      <input type="text" id="address" required>
+    </label>
+
+    <label>Комментарий
+      <textarea id="comment" rows="3"></textarea>
+    </label>
+
+    <button type="submit">Оформить заказ</button>
+  </form>
+
+  <div id="result"></div>
+
+  <script>
+    document.getElementById('orderForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var book = document.getElementById('bookSelect').value;
+      var qty = parseInt(document.getElementById('quantity').value, 10);
+      var name = document.getElementById('customerName').value.trim();
+      var date = document.getElementById('deliveryDate').value;
+      var addr = document.getElementById('address').value.trim();
+      var comment = document.getElementById('comment').value.trim();
+
+      if (!book) { alert('Выберите книгу.'); return; }
+      if (!qty || qty < 1 || qty > 99) { alert('Введите корректное количество (1–99).'); return; }
+      if (!name) { alert('Введите имя покупателя.'); return; }
+      if (!date) { alert('Выберите дату доставки.'); return; }
+      if (!addr) { alert('Введите адрес доставки.'); return; }
+
+      var msg = name + ', спасибо за заказ. ' + 'Книга "' + book + '" в количестве ' + qty + ' будет доставлена ' + date + ' по адресу: ' + addr + '.';
+
+      if (comment) msg += ' Комментарий: ' + comment + '.';
+
+      var resultDiv = document.getElementById('result');
+      resultDiv.style.display = 'block';
+      resultDiv.textContent = msg;
+    });
+  </script>
+</body>
+</html>

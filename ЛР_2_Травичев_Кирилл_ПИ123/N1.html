@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Numb_1</title>
+</head>
+<body>
+  <script>
+    alert("Задание 1.2: обработка одномерного массива");
+    let size = parseInt(prompt("Введите количество элементов массива:"));
+    let arr = [];
+
+    for (let i = 0; i < size; i++) {
+      arr[i] = parseFloat(prompt(`Введите элемент [${i}]:`));
+    }
+
+    for (let i = 0; i < arr.length; i++) {
+      if (arr[i] % 3 === 0) {
+        arr[i] *= i;
+      }
+    }
+
+    let sum = arr.reduce(function (previousValue, currentValue)
+    {
+    return previousValue + currentValue;
+    });
+
+    
+    let sr = sum / arr.length;
+    alert("Среднее арифметическое преобразованного массива: " + sr);
+      </script>
+</body>
+</html>

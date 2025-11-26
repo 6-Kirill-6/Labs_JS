@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Numb_3</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    form { max-width: 520px; }
+    label { display:block; margin-top:10px; }
+    input[type="text"], input[type="password"] { width: 100%; padding:6px; box-sizing:border-box; }
+    .error { color: red; font-size: 0.9em; }
+    .row { display:flex; gap:10px; }
+    .small { width:120px; }
+  </style>
+</head>
+<body>
+  <h2>Платёжная форма</h2>
+  <form id="paymentForm" novalidate>
+    <label>Имя на карте (латиница, минимум 2 слова)
+      <input type="text" name="cardHolder" id="cardHolder" required>
+    </label>
+    <div id="cardHolderErr" class="error"></div>
+
+    <label>Номер карты (16 цифр)
+      <input type="text" name="cardNumber" id="cardNumber" maxlength="19" placeholder="1234123412341234" required>
+    </label>
+    <div id="cardNumberErr" class="error"></div>
+
+    <div class="row">
+      <label class="small">Срок действия (MM/YY)
+        <input type="text" name="expiry" id="expiry" placeholder="MM/YY" required>
+      </label>
+
+      <label class="small">CVC/CVV
+        <input type="password" name="cvc" id="cvc" maxlength="4" placeholder="123" required>
+      </label>
+
+      <label class="small">Индекс
+        <input type="text" name="zip" id="zip" maxlength="6" placeholder="6 digits" required>
+      </label>
+    </div>
+    <div id="otherErr" class="error"></div>
+
+    <label>
+      <input type="checkbox" id="saveCard" name="saveCard"> Сохранить карту
+    </label>
+
+    <button type="submit">Оплатить</button>
+  </form>
+
+  <script>
+    document.getElementById('paymentForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var cardHolder = document.getElementById('cardHolder').value;
+      var cardNumber = document.getElementById('cardNumber').value;
+      var expiry = document.getElementById('expiry').value;
+      var cvc = document.getElementById('cvc').value;
+      var zip = document.getElementById('zip').value;
+
+      document.getElementById('cardHolderErr').textContent = '';
+      document.getElementById('cardNumberErr').textContent = '';
+      document.getElementById('otherErr').textContent = '';
+
+      var valid = true;
+
+      var nameRegex = /^[A-Za-z]+(?:\s+[A-Za-z]+)+$/;
+      if (!nameRegex.test(cardHolder)) {
+        document.getElementById('cardHolderErr').textContent = 'Имя на карте должно содержать только латинские буквы и минимум два слова.';
+        valid = false;
+      }
+
+      var cardRegex = /^\d{16}$/;
+      if (!cardRegex.test(cardNumber)) {
+        document.getElementById('cardNumberErr').textContent = 'Номер карты должен содержать ровно 16 цифр.';
+        valid = false;
+      }
+
+      var expiryRegex = /^(0[1-9]|1[0-2])\/\d{2}$/;
+      if (!expiryRegex.test(expiry)) {
+        document.getElementById('otherErr').textContent = 'Срок действия должен быть в формате MM/YY.';
+        valid = false;
+      } else {
+        var parts = expiry.split('/');
+        var mm = parseInt(parts[0], 10);
+        var yy = parseInt(parts[1], 10);
+        var now = new Date();
+        var currentYear = now.getFullYear() % 100;
+        var currentMonth = now.getMonth() + 1;
+        if (yy < currentYear || (yy === currentYear && mm < currentMonth)) {
+          document.getElementById('otherErr').textContent = 'Срок действия карты истёк.';
+          valid = false;
+        }
+      }
+
+      var cvcRegex = /^\d{3,4}$/;
+      if (!cvcRegex.test(cvc)) {
+        document.getElementById('otherErr').textContent = 'CVC/CVV должен содержать 3 или 4 цифры.';
+        valid = false;
+      }
+
+      var zipRegex = /^\d{6}$/;
+      if (!zipRegex.test(zip)) {
+        document.getElementById('otherErr').textContent = 'Почтовый индекс должен содержать ровно 6 цифр.';
+        valid = false;
+      }
+
+      if (!valid) {
+        return;
+      }
+
+      var lastFour = cardNumber.slice(-4);
+      var params = new URLSearchParams();
+      params.set('cardHolder', cardHolder);
+      params.set('lastFourDigits', lastFour);
+      params.set('shippingIndex', zip);
+
+      window.location.href = 'payment-success.html?' + params.toString();
+    });
+  </script>
+</body>
+</html>

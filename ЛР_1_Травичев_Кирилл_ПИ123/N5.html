@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Numb_5</title>
+</head>
+<body>
+  <script>
+    let a1 = parseFloat(prompt("Задание 5.1:\nВведите число:"));
+    alert("Квадрат числа: " + (a1 ** 2));
+
+    let a = parseFloat(prompt("Задание 5.5:\nВведите значение a:"));
+    let b = parseFloat(prompt("Введите значение b:"));
+    if (a === 0) alert("Ошибка: a не может быть равно 0");
+    else alert("Решение уравнения a * x + b = 0: x = " + (-b / a));
+
+    let num = prompt("Задание 5.9:\nВведите трёхзначное число:");
+    if (num.length !== 3) {
+      alert("Введите корректное трёхзначное число!");
+    } else if (num[0] === num[1] || num[0] === num[2] || num[1] === num[2]) {
+      alert("Есть одинаковые цифры.");
+    } else {
+      alert("Все цифры разные.");
+    }
+
+    let year = parseInt(prompt("Задание 5.10:\nВведите год:"));
+    if ((year % 400 === 0) || (year % 4 === 0 && year % 100 !== 0)) {
+      alert(year + " — високосный год.");
+    } else {
+      alert(year + " — не високосный год.");
+    }
+
+    let n = parseInt(prompt("Задание 5.13:\nВведите число:"));
+    let divisors = "";
+    for (let i = 1; i <= Math.abs(n); i++) {
+      if (n % i === 0) divisors += i + " ";
+    }
+    alert("Делители числа " + n + ": " + divisors);
+  </script>                                                                                                   
+</html>                                                                                                                                                                                 

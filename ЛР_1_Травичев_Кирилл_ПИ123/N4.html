@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Numb_3</title>
+</head>
+<body>
+  <script>
+    let again;
+    do {
+      let user = prompt("Введите камень, ножницы или бумага:").toLowerCase();
+      let options = ["камень", "ножницы", "бумага"];
+      let computer = options[Math.floor(Math.random() * 3)];
+      let result = "";
+
+      if (user === computer) result = "Ничья!";
+      else if (
+        (user === "камень" && computer === "ножницы") ||
+        (user === "ножницы" && computer === "бумага") ||
+        (user === "бумага" && computer === "камень")
+      ) result = "Вы выиграли!";
+      else result = "Вы проиграли!";
+
+      alert("Компьютер выбрал: " + computer + "\n" + result);
+      again = confirm("Хотите сыграть ещё раз?");
+    } while (again);
+  </script>                                                                                                   
+</html>                                                                                                                                                                                 
